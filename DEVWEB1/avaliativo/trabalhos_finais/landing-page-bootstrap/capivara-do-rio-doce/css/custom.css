@@ -1,0 +1,109 @@
+/* ==========================================================
+   Capivara do Rio Doce - ajustes sobre o template Landing Page
+   (Start Bootstrap). Carregado DEPOIS de styles.css, por isso
+   sobrescreve as regras originais sem alterar o template.
+   ========================================================== */
+:root {
+  --rio: #0e6f8a;        /* azul do rio */
+  --rio-escuro: #0a4a5e;
+  --sol: #f6c343;        /* amarelo do sol */
+  --capivara: #a8672f;   /* pelo da capivara */
+  --folha: #3f8f4f;
+  --ceu: #e8f5f9;
+  --tinta: #1f2a30;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  color: var(--tinta);
+  font-size: 1.05rem;
+}
+h1, h2, h3, .navbar-brand {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+h2 { font-size: 1.25rem; }
+h3 { font-size: 0.95rem; }
+@media (min-width: 768px) { h2 { font-size: 1.6rem; } h3 { font-size: 1.05rem; } }
+
+.bg-light { background-color: var(--ceu) !important; }
+
+/* Botões: amarelo sol, borda marrom e sombra "pixel" */
+.btn-primary {
+  --bs-btn-bg: var(--sol);
+  --bs-btn-border-color: #5a3a1e;
+  --bs-btn-color: #2b1b12;
+  --bs-btn-hover-bg: #ffd35e;
+  --bs-btn-hover-border-color: #5a3a1e;
+  --bs-btn-hover-color: #2b1b12;
+  --bs-btn-active-bg: #e5ae22;
+  --bs-btn-active-border-color: #5a3a1e;
+  --bs-btn-active-color: #2b1b12;
+  --bs-btn-disabled-bg: var(--sol);
+  --bs-btn-disabled-border-color: #5a3a1e;
+  --bs-btn-disabled-color: #2b1b12;
+  border-width: 3px;
+  border-radius: 0;
+  font-weight: 800;
+  box-shadow: 4px 4px 0 #5a3a1e;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn-primary:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #5a3a1e; }
+.btn-primary:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #5a3a1e; }
+.form-control { border-radius: 0; border: 3px solid #5a3a1e; }
+.form-control:focus { border-color: var(--rio); box-shadow: 0 0 0 .25rem rgba(246,195,67,.6); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
+
+/* Navegação */
+.navbar { border-bottom: 4px solid var(--rio-escuro); }
+.navbar-brand { color: var(--rio-escuro); font-size: .7rem; display: flex; align-items: center; gap: .6rem; }
+@media (min-width: 576px) { .navbar-brand { font-size: .85rem; } }
+.navbar-brand img { width: 32px; height: 32px; image-rendering: pixelated; }
+
+/* Masthead (hero) */
+header.masthead {
+  background: url("../assets/img/bg-masthead.svg") no-repeat center bottom;
+  background-size: cover;
+  image-rendering: pixelated;
+}
+header.masthead:before { background-color: #0a2a3a; opacity: .45; }
+header.masthead h1 { font-size: 1.5rem; text-shadow: 3px 3px 0 #0a2a3a; }
+header.masthead .lead { text-shadow: 1px 1px 0 #0a2a3a; font-weight: 600; }
+@media (min-width: 768px) { header.masthead h1 { font-size: 2.2rem; } }
+
+/* Ícones de destaques */
+.features-icons { border-bottom: 4px solid var(--rio-escuro); }
+.features-icons .features-icons-icon i { color: var(--rio) !important; }
+.features-icons h3 { margin-top: 1rem; }
+
+/* Fases */
+.showcase .showcase-img { image-rendering: pixelated; background-position: center bottom; }
+.showcase .showcase-text h2 { color: var(--rio-escuro); margin-bottom: 1.25rem; }
+.showcase .badge-fase {
+  display: inline-block; margin-bottom: 1rem; padding: .35rem .7rem;
+  background: var(--rio-escuro); color: #fff; font-weight: 800; font-size: .85rem;
+}
+
+/* Depoimentos */
+.testimonials { border-top: 4px solid var(--rio-escuro); }
+.testimonials h2 { color: var(--rio-escuro); }
+.testimonial-item img { image-rendering: pixelated; border-radius: 0 !important; border: 4px solid #5a3a1e; width: 9rem; height: 9rem; }
+
+/* Chamada final */
+.call-to-action {
+  background: url("../assets/img/bg-showcase-2.svg") no-repeat center center;
+  background-size: cover; image-rendering: pixelated;
+}
+.call-to-action:before { background-color: #0a2a3a; opacity: .6; }
+.call-to-action h2 { text-shadow: 3px 3px 0 #0a2a3a; }
+
+/* Rodapé */
+footer.footer { border-top: 4px solid var(--rio-escuro); }
+footer.footer a { color: var(--rio-escuro); }
+footer.footer a:hover { color: var(--capivara); }
+
+/* Mensagens do formulário */
+.msg-sucesso { background: #fff; color: var(--tinta); border: 3px solid #5a3a1e; padding: 1rem; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { .btn-primary { transition: none; } }

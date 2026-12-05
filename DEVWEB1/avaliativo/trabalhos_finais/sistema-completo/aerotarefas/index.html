@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | AeroTarefas</title>
+  <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="lib/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md aero-nav fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="orb"><i class="bi bi-check2-all"></i></span>AeroTarefas
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tarefas.html"><i class="bi bi-list-check"></i> Tarefas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="form.html"><i class="bi bi-plus-circle"></i> Nova tarefa</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section class="glass hero text-center mb-4">
+      <h1>Organize suas tarefas com leveza</h1>
+      <p class="lead mx-auto" style="max-width: 40rem;">
+        O AeroTarefas guarda o que você precisa fazer, com prioridade e data de entrega,
+        direto no seu navegador. Cadastre, edite e exclua sem precisar de servidor.
+      </p>
+      <a href="form.html" class="btn btn-aero green btn-lg me-2">
+        <i class="bi bi-plus-circle"></i> Criar tarefa
+      </a>
+      <a href="tarefas.html" class="btn btn-aero btn-lg">
+        <i class="bi bi-list-check"></i> Ver tarefas
+      </a>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="glass p-4 h-100 feature">
+          <span class="orb"><i class="bi bi-flag"></i></span>
+          <div>
+            <h2 class="h5">Prioridade clara</h2>
+            <p class="mb-0">Marque cada tarefa como alta, média ou baixa e veja a diferença pela cor.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass p-4 h-100 feature">
+          <span class="orb"><i class="bi bi-calendar-event"></i></span>
+          <div>
+            <h2 class="h5">Dia e hora de entrega</h2>
+            <p class="mb-0">Defina quando cada tarefa deve ficar pronta e acompanhe na listagem.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass p-4 h-100 feature">
+          <span class="orb"><i class="bi bi-hdd"></i></span>
+          <div>
+            <h2 class="h5">Salvo no navegador</h2>
+            <p class="mb-0">Os dados ficam no armazenamento local e continuam ali quando você volta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+/* AeroTarefas - tema Frutiger Aero (sobre Bootstrap 5) */
+
+:root {
+  --sky: #4db8ee;
+  --aqua: #2fd0e0;
+  --leaf: #6fd36a;
+  --deep: #0a5f9a;
+  --ink: #0d3b5c;
+}
+
+/* ---------- Base ---------- */
+body {
+  min-height: 100vh;
+  padding-top: 84px;
+  color: var(--ink);
+  font-family: "Frutiger", "Frutiger Linotype", "Segoe UI", Tahoma, Verdana, sans-serif;
+  background: linear-gradient(180deg, #4db8ee 0%, #9fe3f7 38%, #d9f7e6 72%, #8fe08a 100%) fixed;
+}
+
+/* Bolhas decorativas no fundo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,.75) 0 4px, rgba(255,255,255,.25) 5px 60px, transparent 62px),
+    radial-gradient(circle at 82% 18%, rgba(255,255,255,.7) 0 3px, rgba(255,255,255,.22) 4px 90px, transparent 92px),
+    radial-gradient(circle at 70% 78%, rgba(255,255,255,.65) 0 3px, rgba(255,255,255,.2) 4px 120px, transparent 122px),
+    radial-gradient(circle at 8% 85%, rgba(255,255,255,.6) 0 3px, rgba(255,255,255,.2) 4px 70px, transparent 72px),
+    radial-gradient(ellipse at 50% 120%, rgba(255,255,255,.7), transparent 55%);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  text-shadow: 0 1px 0 #fff, 0 2px 6px rgba(255,255,255,.7);
+}
+
+/* ---------- Cartões de vidro ---------- */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.45));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 1.4rem;
+  box-shadow:
+    0 10px 30px rgba(0,90,150,.28),
+    inset 0 1px 0 #fff,
+    inset 0 -18px 30px rgba(120,220,255,.18);
+}
+
+/* ---------- Barra superior ---------- */
+.aero-nav {
+  background: linear-gradient(180deg,
+    rgba(255,255,255,.95) 0,
+    rgba(160,220,250,.85) 48%,
+    rgba(40,150,225,.9) 52%,
+    rgba(80,205,230,.9) 100%);
+  border-bottom: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 4px 18px rgba(0,80,140,.35);
+}
+
+.aero-nav .navbar-brand {
+  font-weight: 700;
+  color: var(--deep);
+  text-shadow: 0 1px 0 #fff;
+}
+
+.aero-nav .nav-link {
+  color: var(--deep);
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: .4rem 1rem;
+  text-shadow: 0 1px 0 rgba(255,255,255,.8);
+}
+
+.aero-nav .nav-link:hover,
+.aero-nav .nav-link.active {
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.35));
+  box-shadow: inset 0 1px 0 #fff, 0 1px 4px rgba(0,80,140,.3);
+}
+
+/* Esfera brilhante dos ícones */
+.orb {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-right: .5rem;
+  background: radial-gradient(circle at 30% 25%, #fff 0, #9be8ff 18%, #1ea5e8 55%, #0a6bb0 100%);
+  box-shadow: 0 2px 6px rgba(0,60,120,.5), inset 0 -3px 6px rgba(0,60,120,.3);
+}
+
+/* ---------- Botões glossy ---------- */
+.btn-aero {
+  --c1: #a6ecff;
+  --c2: #35aef0;
+  --c3: #0b86d1;
+  --c4: #3fd6e3;
+  --bd: #0a6fb0;
+
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 -1px 1px rgba(0,50,100,.5);
+  border: 1px solid var(--bd);
+  border-radius: 50rem;
+  padding: .5rem 1.3rem;
+  background: linear-gradient(180deg, var(--c1) 0, var(--c2) 49%, var(--c3) 51%, var(--c4) 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 3px 8px rgba(0,70,130,.4);
+}
+
+/* Reflexo de vidro na metade de cima */
+.btn-aero::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 2px;
+  height: 45%;
+  border-radius: 50rem;
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.1));
+  pointer-events: none;
+}
+
+.btn-aero:hover,
+.btn-aero:focus {
+  color: #fff;
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.btn-aero:active {
+  filter: brightness(.92);
+  transform: translateY(1px);
+}
+
+.btn-aero:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.btn-aero.green {
+  --c1: #c8f7a8;
+  --c2: #5fd04f;
+  --c3: #2fa63a;
+  --c4: #8be36a;
+  --bd: #2a8a31;
+}
+
+.btn-aero.red {
+  --c1: #ffc4b8;
+  --c2: #f2674d;
+  --c3: #d63a22;
+  --c4: #f99a6a;
+  --bd: #b22d19;
+}
+
+.btn-aero.sm {
+  padding: .25rem .8rem;
+  font-size: .85rem;
+}
+
+/* ---------- Formulário ---------- */
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-radius: .9rem;
+  border: 1px solid #8fd0ee;
+  background: rgba(255,255,255,.85);
+  box-shadow: inset 0 2px 5px rgba(0,90,150,.15);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sky);
+  box-shadow: inset 0 2px 5px rgba(0,90,150,.15), 0 0 0 .25rem rgba(77,184,238,.4);
+}
+
+/* ---------- Tabela ---------- */
+.table {
+  --bs-table-bg: transparent;
+  margin: 0;
+}
+
+.table thead th {
+  background: linear-gradient(180deg, #e9fbff, #9ddcf5);
+  color: var(--deep);
+  border-bottom: 1px solid #fff;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.table tbody tr:hover > * {
+  background: rgba(255,255,255,.55);
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* ---------- Prioridade ---------- */
+.prio {
+  display: inline-block;
+  padding: .25rem .8rem;
+  border-radius: 50rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: .82rem;
+  text-shadow: 0 -1px 1px rgba(0,0,0,.35);
+  border: 1px solid rgba(0,0,0,.2);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 3px rgba(0,0,0,.25);
+}
+
+.prio.alta {
+  background: linear-gradient(180deg, #ffb3a3, #f0442a 50%, #d02a14 51%, #f27a5a);
+}
+
+.prio.media {
+  background: linear-gradient(180deg, #ffe9a0, #f7b928 50%, #e29a0a 51%, #fbd24f);
+  color: #5a3a00;
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+
+.prio.baixa {
+  background: linear-gradient(180deg, #c8f7a8, #5fd04f 50%, #2fa63a 51%, #8be36a);
+}
+
+/* ---------- Modal e alertas ---------- */
+.modal-content {
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(220,245,255,.85));
+  border: 1px solid #fff;
+  border-radius: 1.4rem;
+  box-shadow: 0 14px 40px rgba(0,60,120,.45);
+}
+
+.modal-backdrop.show {
+  opacity: .35;
+}
+
+.alert {
+  border-radius: 1rem;
+  border: 1px solid #fff;
+  background: linear-gradient(180deg, #e8ffe0, #b9f0a8);
+  color: #1d5a1d;
+  box-shadow: 0 3px 10px rgba(0,100,50,.25);
+}
+
+/* ---------- Home ---------- */
+.hero {
+  padding: 2.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.feature {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+}
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-aero {
+    transition: filter .15s, transform .1s;
+  }
+}

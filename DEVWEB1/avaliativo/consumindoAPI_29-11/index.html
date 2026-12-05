@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoções de Jogos de PC</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<h1>Promoções de Jogos de PC</h1>
+
+<p id="descricao">
+    <strong>Como funciona:</strong> digite o nome de um jogo e clique em Buscar. A página consulta a API gratuita
+    CheapShark, que reúne preços de várias lojas de jogos de PC (Steam, Epic, GOG e outras). Ao clicar em
+    "Ver ofertas" em um dos jogos, a tabela mostra o preço em cada loja, o desconto e um link para a compra.
+    A API trabalha em dólar, então os preços são convertidos para reais usando a cotação do dia, buscada na
+    API gratuita Frankfurter. O valor é aproximado e não inclui impostos nem IOF.<br>
+    <strong>Para que serve:</strong> comparar preços e achar a loja mais barata antes de comprar um jogo
+    para o PC.
+</p>
+
+<form id="frm" onsubmit="buscaJogos(event)">
+    <div>
+        <label for="titulo">Jogo:</label>
+        <input type="text" id="titulo" name="titulo" size="30" placeholder="Ex.: Batman">
+        <button type="submit" id="buscar">Buscar</button>
+    </div>
+
+    <span id="msg"></span>
+    <p id="cotacao"></p>
+</form>
+
+<div id="jogos"></div>
+
+<div id="ofertas" hidden>
+    <h2 id="of-titulo"></h2>
+    <p id="of-menor"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Loja</th>
+                <th>Preço normal</th>
+                <th>Preço agora</th>
+                <th>Desconto</th>
+                <th>Comprar</th>
+            </tr>
+        </thead>
+        <tbody id="lista"></tbody>
+    </table>
+</div>
+
+<script>
+const API = "https://www.cheapshark.com/api/1.0";
+
+// guarda o nome das lojas: { "1": "Steam", "7": "GOG", ... }
+let lojas = {};
+
+// cotacao do dolar em reais (fica vazia se a API de cambio falhar)
+let cotacao = null;
+
+// converte o valor (que vem em dolar) para reais
+// se nao tiver a cotacao, mostra o valor em dolar mesmo
+function dolar(valor) {
+    const numero = parseFloat(valor);
+
+    if (cotacao === null) {
+        return numero.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    }
+    return (numero * cotacao).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// busca a cotacao do dolar uma vez, quando a pagina abre
+async function carregaCotacao() {
+    const texto = document.getElementById("cotacao");
+
+    try {
+        const response = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL");
+
+        if (!response.ok) throw new Error("Erro ao acessar a API");
+
+        const data = await response.json();
+
+        cotacao = data.rates.BRL;
+        texto.textContent = "Cotação usada: US$ 1 = "
+            + cotacao.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    } catch (e) {
+        texto.textContent = "Não foi possível buscar a cotação do dólar. Os preços serão mostrados em dólar.";
+    }
+}
+
+// busca a lista de lojas uma vez, quando a pagina abre
+async function carregaLojas() {
+    try {
+        const response = await fetch(`${API}/stores`);
+
+        if (!response.ok) throw new Error("Erro ao acessar a API");
+
+        const data = await response.json();
+
+        data.forEach(function (loja) {
+            lojas[loja.storeID] = loja.storeName;
+        });
+    } catch (e) {
+        // se falhar, as ofertas aparecem como "Loja 1", "Loja 2"...
+    }
+}
+
+async function buscaJogos(evento) {
+    evento.preventDefault();
+
+    const titulo = document.getElementById("titulo").value.trim();
+    const msg = document.getElementById("msg");
+    const jogos = document.getElementById("jogos");
+
+    msg.style.color = "#ff6b6b";
+    msg.textContent = "";
+    jogos.innerHTML = "";
+    document.getElementById("ofertas").hidden = true;
+
+    if (titulo === "") {
+        msg.textContent = "Digite o nome de um jogo.";
+        return;
+    }
+
+    msg.style.color = "#aaa";
+    msg.textContent = "Buscando...";
+
+    try {
+        const response = await fetch(`${API}/games?title=${encodeURIComponent(titulo)}&limit=12`);
+
+        if (!response.ok) throw new Error("Erro ao acessar a API");
+
+        const data = await response.json();
+
+        msg.textContent = "";
+
+        if (data.length === 0) {
+            msg.style.color = "#ff6b6b";
+            msg.textContent = "Nenhum jogo encontrado.";
+            return;
+        }
+
+        data.forEach(function (jogo) {
+            const card = document.createElement("div");
+            card.className = "jogo";
+
+            const img = document.createElement("img");
+            img.src = jogo.thumb;
+            img.alt = "Imagem de " + jogo.external;
+            card.appendChild(img);
+
+            const nome = document.createElement("h3");
+            nome.textContent = jogo.external;
+            card.appendChild(nome);
+
+            const preco = document.createElement("p");
+            preco.className = "preco";
+            preco.textContent = "a partir de " + dolar(jogo.cheapest);
+            card.appendChild(preco);
+
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.textContent = "Ver ofertas";
+            botao.addEventListener("click", function () {
+                verOfertas(jogo.gameID, jogo.external);
+            });
+            card.appendChild(botao);
+
+            jogos.appendChild(card);
+        });
+    } catch (e) {
+        msg.style.color = "#ff6b6b";
+        msg.textContent = "Não foi possível buscar os jogos. Tente novamente.";
+    }
+}
+
+// mostra o preco do jogo em cada loja
+async function verOfertas(gameID, titulo) {
+    const msg = document.getElementById("msg");
+    const ofertas = document.getElementById("ofertas");
+    const lista = document.getElementById("lista");
+
+    msg.style.color = "#ff6b6b";
+    msg.textContent = "";
+    lista.innerHTML = "";
+
+    try {
+        const response = await fetch(`${API}/games?id=${gameID}`);
+
+        if (!response.ok) throw new Error("Erro ao acessar a API");
+
+        const data = await response.json();
+
+        // deixa o mais barato em primeiro
+        const deals = data.deals.sort(function (a, b) {
+            return parseFloat(a.price) - parseFloat(b.price);
+        });
+
+        document.getElementById("of-titulo").textContent = titulo;
+        document.getElementById("of-menor").textContent =
+            "Menor preço já registrado: " + dolar(data.cheapestPriceEver.price);
+
+        deals.forEach(function (deal) {
+            const nomeLoja = lojas[deal.storeID] || "Loja " + deal.storeID;
+            const desconto = Math.round(parseFloat(deal.savings));
+
+            const linha = document.createElement("tr");
+            linha.innerHTML = `
+                <td>${nomeLoja}</td>
+                <td>${dolar(deal.retailPrice)}</td>
+                <td class="destaque">${dolar(deal.price)}</td>
+                <td>${desconto > 0 ? "-" + desconto + "%" : "-"}</td>
+                <td><a href="https://www.cheapshark.com/redirect?dealID=${deal.dealID}" target="_blank">Abrir</a></td>
+            `;
+            lista.appendChild(linha);
+        });
+
+        ofertas.hidden = false;
+        ofertas.scrollIntoView({ behavior: "smooth" });
+    } catch (e) {
+        msg.textContent = "Não foi possível buscar as ofertas. Tente novamente.";
+    }
+}
+
+carregaLojas();
+carregaCotacao();
+</script>
+
+</body>
+</html>

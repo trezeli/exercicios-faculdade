@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarefas | AeroTarefas</title>
+  <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="lib/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md aero-nav fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="orb"><i class="bi bi-check2-all"></i></span>AeroTarefas
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="tarefas.html"><i class="bi bi-list-check"></i> Tarefas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="form.html"><i class="bi bi-plus-circle"></i> Nova tarefa</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="glass p-4">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 m-0">Minhas tarefas</h1>
+        <a href="form.html" class="btn btn-aero green">
+          <i class="bi bi-plus-circle"></i> Nova tarefa
+        </a>
+      </div>
+
+      <div id="aviso"></div>
+
+      <div class="table-responsive rounded-4 overflow-hidden">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Entrega</th>
+              <th>Prioridade</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de confirmação de exclusão -->
+  <div class="modal fade" id="modalExcluir" tabindex="-1"
+       aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5" id="tituloModal">
+            <i class="bi bi-exclamation-triangle"></i> Excluir tarefa
+          </h2>
+          <button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          Você realmente deseja excluir a tarefa <strong id="nomeExcluir"></strong>?
+          Essa ação não pode ser desfeita.
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-aero" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-aero red" id="confirmaExcluir">
+            <i class="bi bi-trash"></i> Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Capivara do Rio Doce: um jogo de plataforma em pixel art em que você guia uma capivara pelo Rio Doce até o mar." />
+        <meta name="author" content="Miguel Queiroz" />
+        <title>Capivara do Rio Doce - jogo de plataforma em pixel art</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" type="text/css" />
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <!-- Ajustes desta landing page (sobrescreve o tema)-->
+        <link href="css/custom.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-light bg-light static-top">
+            <div class="container">
+                <a class="navbar-brand" href="#!"><img src="assets/favicon.svg" alt="" />Capivara do Rio Doce</a>
+                <a class="btn btn-primary" href="#lista">Quero jogar</a>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-xl-7">
+                        <div class="text-center text-white">
+                            <h1 class="mb-4">Uma capivara, um rio e a viagem até o mar.</h1>
+                            <p class="lead mb-5">Um jogo de plataforma em pixel art. Pule, nade e atravesse o Rio Doce, da nascente até a foz.</p>
+                            <!-- Formulário da lista de espera-->
+                            <form class="form-subscribe" id="contactForm" novalidate>
+                                <div class="row">
+                                    <div class="col">
+                                        <label class="visually-hidden" for="emailAddress">Seu e-mail</label>
+                                        <input class="form-control form-control-lg" id="emailAddress" type="email" placeholder="Seu melhor e-mail" />
+                                        <div class="invalid-feedback text-white fw-bold"></div>
+                                    </div>
+                                    <div class="col-auto"><button class="btn btn-primary btn-lg" type="submit">Avise-me</button></div>
+                                </div>
+                                <div class="msg-sucesso-wrap d-none">
+                                    <div class="msg-sucesso">Pronto! Vamos avisar <span class="email-confirmado"></span> quando o jogo sair.</div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Icons Grid-->
+        <section class="features-icons bg-light text-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
+                            <div class="features-icons-icon d-flex"><i class="bi-controller m-auto text-primary"></i></div>
+                            <h3>Controles simples</h3>
+                            <p class="lead mb-0">Só setas e um botão de pulo. Dá para aprender em um minuto.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
+                            <div class="features-icons-icon d-flex"><i class="bi-water m-auto text-primary"></i></div>
+                            <h3>Três fases no rio</h3>
+                            <p class="lead mb-0">Águas calmas, mata fechada e a cheia. Cada fase muda o jeito de jogar.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="features-icons-item mx-auto mb-0 mb-lg-3">
+                            <div class="features-icons-icon d-flex"><i class="bi-phone m-auto text-primary"></i></div>
+                            <h3>Joga no navegador</h3>
+                            <p class="lead mb-0">Sem instalar nada. Funciona no computador e no celular.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Image Showcases-->
+        <section class="showcase">
+            <div class="container-fluid p-0">
+                <div class="row g-0">
+                    <div class="col-lg-6 order-lg-2 text-white showcase-img" role="img" aria-label="Capivara à beira de um rio azul, de dia" style="background-image: url('assets/img/bg-showcase-1.svg')"></div>
+                    <div class="col-lg-6 order-lg-1 my-auto showcase-text">
+                        <span class="badge-fase">Fase 1</span>
+                        <h2>O Rio</h2>
+                        <p class="lead mb-0">Comece na margem, pule de tronco em tronco e colete as sementes que boiam na água. É a fase para pegar o ritmo do jogo.</p>
+                    </div>
+                </div>
+                <div class="row g-0">
+                    <div class="col-lg-6 text-white showcase-img" role="img" aria-label="Capivara dentro de uma mata verde com cipós" style="background-image: url('assets/img/bg-showcase-2.svg')"></div>
+                    <div class="col-lg-6 my-auto showcase-text">
+                        <span class="badge-fase">Fase 2</span>
+                        <h2>A Mata</h2>
+                        <p class="lead mb-0">Entre na Mata Atlântica, desvie dos cipós e descubra atalhos escondidos entre as árvores. Aqui você precisa olhar bem para onde pula.</p>
+                    </div>
+                </div>
+                <div class="row g-0">
+                    <div class="col-lg-6 order-lg-2 text-white showcase-img" role="img" aria-label="Capivara sobre troncos em um rio de águas barrentas" style="background-image: url('assets/img/bg-showcase-3.svg')"></div>
+                    <div class="col-lg-6 order-lg-1 my-auto showcase-text">
+                        <span class="badge-fase">Fase 3</span>
+                        <h2>A Cheia</h2>
+                        <p class="lead mb-0">O nível da água sobe e a correnteza empurra tudo. Salte entre os troncos que passam e chegue ao mar antes que o rio vença.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials-->
+        <section class="testimonials text-center bg-light">
+            <div class="container">
+                <h2 class="mb-5">Quem já testou</h2>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+                            <img class="img-fluid rounded-circle mb-3" src="assets/img/player-1.svg" alt="Avatar pixel art de Marina" />
+                            <h5>Tayssa, 21 anos</h5>
+                            <p class="font-weight-light mb-0">"Zerei a primeira fase só para ver a capivara pular na água. Achei bakhanas!"</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+                            <img class="img-fluid rounded-circle mb-3" src="assets/img/player-2.svg" alt="Avatar pixel art de Lucas" />
+                            <h5>Fodanator, 67 anos</h5>
+                            <p class="font-weight-light mb-0">"A fase da cheia é difícil de verdade. Até pra mim que já zerei todos os jogos."</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+                            <img class="img-fluid rounded-circle mb-3" src="assets/img/player-3.svg" alt="Avatar pixel art de Rafa" />
+                            <h5>Pedro, 20 anos</h5>
+                            <p class="font-weight-light mb-0">"Joguei no celular, no ônibus. Tomara que as bebês gostem também!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Call to Action-->
+        <section class="call-to-action text-white text-center" id="lista">
+            <div class="container position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6">
+                        <h2 class="mb-4">Entre na lista de testadores</h2>
+                        <form class="form-subscribe" id="contactFormFooter" novalidate>
+                            <div class="row">
+                                <div class="col">
+                                    <label class="visually-hidden" for="emailAddressBelow">Seu e-mail</label>
+                                    <input class="form-control form-control-lg" id="emailAddressBelow" type="email" placeholder="Seu melhor e-mail" />
+                                    <div class="invalid-feedback text-white fw-bold"></div>
+                                </div>
+                                <div class="col-auto"><button class="btn btn-primary btn-lg" type="submit">Entrar na lista</button></div>
+                            </div>
+                            <div class="msg-sucesso-wrap d-none">
+                                <div class="msg-sucesso">Pronto! Vamos avisar <span class="email-confirmado"></span> quando o jogo sair.</div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="footer bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 h-100 text-center text-lg-start my-auto">
+                        <ul class="list-inline mb-2">
+                            <li class="list-inline-item"><a href="#!">Sobre</a></li>
+                            <li class="list-inline-item">⋅</li>
+                            <li class="list-inline-item"><a href="#!">Contato</a></li>
+                            <li class="list-inline-item">⋅</li>
+                            <li class="list-inline-item"><a href="#!">Termos de uso</a></li>
+                            <li class="list-inline-item">⋅</li>
+                            <li class="list-inline-item"><a href="#!">Privacidade</a></li>
+                        </ul>
+                        <p class="text-muted small mb-4 mb-lg-0">&copy; 2026 Capivara do Rio Doce. Projeto fictício feito para atividade acadêmica, a partir do template Landing Page do Start Bootstrap.</p>
+                    </div>
+                    <div class="col-lg-6 h-100 text-center text-lg-end my-auto">
+                        <ul class="list-inline mb-0">
+                            <li class="list-inline-item me-4"><a href="#!" aria-label="Instagram"><i class="bi-instagram fs-3"></i></a></li>
+                            <li class="list-inline-item me-4"><a href="#!" aria-label="YouTube"><i class="bi-youtube fs-3"></i></a></li>
+                            <li class="list-inline-item"><a href="#!" aria-label="GitHub"><i class="bi-github fs-3"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>
