@@ -1,14 +1,10 @@
-package windows;
+package janelas;
 
 import java.io.IOException;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Herda de JanelaVisualizarItemCardapio e acrescenta
- * inclusao, alteracao e exclusao de itens (CRUD completo).
- */
 public class JanelaPrincipalItemCardapio extends JanelaVisualizarItemCardapio {
 
     @Override
@@ -20,21 +16,13 @@ public class JanelaPrincipalItemCardapio extends JanelaVisualizarItemCardapio {
         System.out.println(" " + (qtMenus + 3) + ") Excluir Item");
     }
 
-    private String obterRotuloEntrada(int i) {
-        String nome = this.obterNomeColunasTabela().get(i).toString();
-        if (nome.equals("Preço")) {
-            return nome + " (ex.: 12,50)";
-        }
-        return nome;
-    }
-
     private Vector lerDados() {
         System.out.println(LINHA);
         System.out.println("Digite os seguintes dados: ");
         Vector colunas = this.obterNomeColunasTabela();
         Vector dados = new Vector();
         for (int i = 0; i < colunas.size(); i++) {
-            System.out.println(this.obterRotuloEntrada(i));
+            System.out.println(colunas.get(i));
             dados.add(leitor.hasNextLine() ? leitor.nextLine() : "");
         }
         System.out.println("");
@@ -102,16 +90,17 @@ public class JanelaPrincipalItemCardapio extends JanelaVisualizarItemCardapio {
         do {
             this.montarLayout();
             opcao = this.lerOpcao();
+
             if (opcao == 0) {
                 break;
-            } else if (opcao >= 1 && opcao <= qtMenus) {   // ordenação
+            } else if (opcao >= 1 && opcao <= qtMenus) {
                 limparTela();
                 this.definirOrdenacao(opcao);
-            } else if (opcao == qtMenus + 1) {               // incluir
+            } else if (opcao == qtMenus + 1) {
                 incluir();
-            } else if (opcao == qtMenus + 2) {               // alterar
+            } else if (opcao == qtMenus + 2) {
                 alterar();
-            } else if (opcao == qtMenus + 3) {               // excluir
+            } else if (opcao == qtMenus + 3) {
                 excluir();
             } else {
                 limparTela();

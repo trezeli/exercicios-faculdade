@@ -1,14 +1,11 @@
-package control;
+package controle;
 
-import windows.JanelaPrincipalItemCardapio;
-import windows.JanelaVisualizarItemCardapio;
+import janelas.JanelaPrincipalItemCardapio;
+import janelas.JanelaVisualizarItemCardapio;
 
-/**
- * Ponto de partida do sistema (contem o main).
- */
 public class ControladoraPrincipal {
 
-    public static void main(String[] args) {
+    public static void main(String args[]) {
         JanelaVisualizarItemCardapio janela = new JanelaPrincipalItemCardapio();
         janela.executar();
     }

@@ -1,13 +1,8 @@
-package domain;
+package dominio;
 
 import java.util.Comparator;
 
-/**
- * Ordena itens do cardapio por Preco (Crescente).
- */
 public class ComparatorItemCardapioPorPrecoCrescente implements Comparator<ItemCardapio> {
-
-    @Override
     public int compare(ItemCardapio o1, ItemCardapio o2) {
         return Double.compare(o1.getPreco(), o2.getPreco());
     }

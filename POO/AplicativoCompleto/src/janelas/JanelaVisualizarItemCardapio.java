@@ -1,16 +1,12 @@
-package windows;
+package janelas;
 
-import control.ControladoraItensCardapio;
+import controle.ControladoraItensCardapio;
 import java.io.IOException;
 import java.util.Scanner;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Interface com o usuario (console) responsavel por apresentar os dados:
- * todas as opcoes de ordenacao (menus de 0 a 8).
- */
 public class JanelaVisualizarItemCardapio {
 
     protected static final String LINHA = "===========================================================================================================";
@@ -32,6 +28,7 @@ public class JanelaVisualizarItemCardapio {
     protected Vector obterNomeColunasTabela() {
         if (colunas == null) {
             colunas = new Vector(10);
+
             colunas.addElement("Código");
             colunas.addElement("Nome");
             colunas.addElement("Categoria");
@@ -46,7 +43,7 @@ public class JanelaVisualizarItemCardapio {
         }
     }
 
-    /** Le uma linha digitada e converte para inteiro. Retorna -1 se invalido e 0 se acabou a entrada. */
+    // le uma linha e converte pra int (-1 se nao for numero, 0 se acabou a entrada)
     protected int lerOpcao() {
         if (!leitor.hasNextLine()) {
             return 0;
@@ -70,7 +67,7 @@ public class JanelaVisualizarItemCardapio {
             System.out.println(colunas.get(colunas.size() - 1));
             System.out.println(LINHA);
 
-            if (linhas.isEmpty()) {
+            if (linhas.size() == 0) {
                 System.out.println("(nenhum item cadastrado)");
             }
             for (int i = 0; i < linhas.size(); i++) {
@@ -106,7 +103,7 @@ public class JanelaVisualizarItemCardapio {
         this.preencherTabelaItens();
     }
 
-    /** Opcoes impares = crescente, pares = decrescente, da coluna (opcao - 1) / 2. */
+    // opcao impar = crescente, par = decrescente
     protected void definirOrdenacao(int opcao) {
         this.coluna = (String) this.colunas.get((opcao - 1) / 2);
         this.crescente = ((opcao % 2) == 1);
@@ -119,6 +116,7 @@ public class JanelaVisualizarItemCardapio {
             this.montarLayout();
             opcao = this.lerOpcao();
             limparTela();
+
             if (opcao == 0) {
                 break;
             } else if (opcao >= 1 && opcao <= qtMenus) {

@@ -1,18 +1,13 @@
-package domain;
+package dominio;
 
 import java.io.Serializable;
 
-/**
- * Classe de regra de negócio do sistema: um item do cardápio de um bar.
- * Atributos: int (codigo), double (preco) e String (nome e categoria).
- */
 public class ItemCardapio implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private int codigo;
-    private String nome;
-    private String categoria;
+    private String nome, categoria;
     private double preco;
 
     public int getCodigo() {
