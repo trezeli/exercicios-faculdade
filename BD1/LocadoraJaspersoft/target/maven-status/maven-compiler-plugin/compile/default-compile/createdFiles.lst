@@ -1,0 +1,13 @@
+locadora\Cor.class
+locadora\MenuFilme.class
+locadora\Genero.class
+locadora\ClienteDAO.class
+locadora\Filme.class
+locadora\GeradorRelatorio.class
+locadora\MenuRelatorio.class
+locadora\FilmeDAO.class
+locadora\ApoioDAO.class
+locadora\ConexaoBD.class
+locadora\Cliente.class
+locadora\Locadora.class
+locadora\MenuCliente.class

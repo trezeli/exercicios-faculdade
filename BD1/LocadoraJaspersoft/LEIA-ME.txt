@@ -1,0 +1,13 @@
+Projeto Maven da Locadora (mesmo codigo do app + menu de Relatorios).
+
+Colocar em src/main/resources:
+  relatorios/relFitasNaoDevolvidas.jasper
+  relatorios/relValorAReceber.jasper
+  relatorios/relValorPorCliente.jasper
+  imagens/IFES.png   (logo)
+
+Parametros dos relatorios:
+  todos: logo (String)
+  relValorPorCliente: cod_cliente (java.lang.Integer)
+
+No NetBeans: File > Open Project > pasta LocadoraMaven. Run.
